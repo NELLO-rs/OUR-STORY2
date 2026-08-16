@@ -1,0 +1,2058 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #050510;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        0.25
+    );
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    background:
+        rgba(255, 255, 255, 0.20);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   BACKGROUND SKY
+========================================== */
+
+#sky {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            #182044 0%,
+            #080b1c 45%,
+            #02030b 100%
+        );
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* ==========================================
+   STARS
+========================================== */
+
+#stars {
+    position: absolute;
+
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    opacity: 0.7;
+
+    animation:
+        twinkle 3s
+        infinite ease-in-out;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   SHOOTING STARS
+========================================== */
+
+#shooting-stars {
+    position: absolute;
+
+    inset: 0;
+}
+
+.shooting-star {
+    position: absolute;
+
+    width: 120px;
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            white
+        );
+
+    transform: rotate(-35deg);
+
+    animation:
+        shooting 2s
+        linear forwards;
+}
+
+@keyframes shooting {
+
+    from {
+
+        transform:
+            translate(0, 0)
+            rotate(-35deg);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform:
+            translate(-250px, 250px)
+            rotate(-35deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   FLOATING PARTICLES
+========================================== */
+
+#particles {
+    position: absolute;
+
+    inset: 0;
+}
+
+.particle {
+    position: absolute;
+
+    bottom: -10px;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: 0.4;
+
+    animation:
+        floatParticle
+        7s linear forwards;
+}
+
+@keyframes floatParticle {
+
+    from {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    to {
+
+        transform:
+            translateY(-100vh)
+            scale(0.3);
+
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   INTRO
+========================================== */
+
+#intro {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+.intro-content {
+    max-width: 800px;
+}
+
+.intro-small {
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    font-size: 13px;
+
+    opacity: 0.7;
+
+    margin-bottom: 20px;
+}
+
+.intro-content h1 {
+
+    font-size:
+        clamp(
+            55px,
+            12vw,
+            110px
+        );
+
+    line-height: 1;
+
+    margin-bottom: 30px;
+}
+
+.intro-subtitle {
+
+    max-width: 600px;
+
+    margin:
+        0 auto 40px;
+
+    line-height: 1.8;
+
+    font-size: 18px;
+
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   CHAPTERS
+========================================== */
+
+.chapter {
+
+    min-height: 100vh;
+
+    padding:
+        120px 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+
+    /* PART 3:
+       SAFE CHAPTER FADE
+    */
+
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+
+/* JavaScript adds this class
+   when the chapter appears */
+
+.chapter.chapter-visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+.chapter-content {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* ==========================================
+   CHAPTER COLORS
+========================================== */
+
+.chapter-dark {
+
+    background:
+        rgba(
+            3,
+            5,
+            15,
+            0.88
+        );
+}
+
+.chapter-blue {
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(
+                8,
+                15,
+                40,
+                0.94
+            ),
+            rgba(
+                12,
+                24,
+                55,
+                0.94
+            )
+        );
+}
+
+.chapter-light {
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(
+                25,
+                28,
+                55,
+                0.94
+            ),
+            rgba(
+                12,
+                15,
+                35,
+                0.96
+            )
+        );
+}
+
+.chapter-warm {
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(
+                45,
+                25,
+                40,
+                0.95
+            ),
+            rgba(
+                20,
+                12,
+                25,
+                0.96
+            )
+        );
+}
+
+.chapter-rain {
+
+    background:
+        rgba(
+            5,
+            12,
+            25,
+            0.92
+        );
+}
+
+.chapter-sunrise {
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(
+                35,
+                20,
+                35,
+                0.95
+            ),
+            rgba(
+                10,
+                8,
+                20,
+                0.98
+            )
+        );
+}
+
+
+/* ==========================================
+   CHAPTER TEXT
+========================================== */
+
+.chapter-number {
+
+    text-transform: uppercase;
+
+    letter-spacing: 5px;
+
+    font-size: 13px;
+
+    opacity: 0.65;
+
+    margin-bottom: 18px;
+}
+
+.chapter-content h1 {
+
+    font-size:
+        clamp(
+            40px,
+            7vw,
+            75px
+        );
+
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.chapter-intro {
+
+    max-width: 700px;
+
+    margin:
+        0 auto 50px;
+
+    line-height: 1.9;
+
+    font-size: 18px;
+
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   STORY TEXT
+========================================== */
+
+.story-text {
+
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    text-align: left;
+}
+
+.story-text p {
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    margin-bottom: 30px;
+
+    opacity: 0.92;
+}
+
+
+/* ==========================================
+   NEXT CHAPTER
+========================================== */
+
+.next-chapter {
+
+    margin-top: 40px;
+}
+
+
+/* ==========================================
+   MEMORY GRID
+========================================== */
+
+.memory-grid {
+
+    max-width: 1100px;
+
+    margin:
+        50px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                250px,
+                1fr
+            )
+        );
+
+    gap: 25px;
+}
+
+
+/* ==========================================
+   MEMORY CARDS
+========================================== */
+
+.memory-card {
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.07
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.12
+        );
+
+    backdrop-filter:
+        blur(10px);
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.memory-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.10
+        );
+
+    box-shadow:
+        0 15px 40px
+        rgba(
+            0,
+            0,
+            0,
+            0.25
+        );
+}
+
+.memory-card h2 {
+
+    font-size: 24px;
+
+    margin-bottom: 15px;
+}
+
+.memory-card > p {
+
+    line-height: 1.7;
+
+    opacity: 0.8;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   HIDDEN MEMORY
+========================================== */
+
+.memory-hidden {
+
+    max-height: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    margin-top: 0;
+
+    transition:
+        max-height 0.8s ease,
+        opacity 0.6s ease,
+        margin-top 0.6s ease;
+}
+
+.memory-card.open
+.memory-hidden {
+
+    max-height: 1000px;
+
+    opacity: 1;
+
+    margin-top: 20px;
+}
+
+.memory-hidden p {
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+
+    opacity: 0.9;
+}
+
+
+/* ==========================================
+   MEMORY BUTTON
+========================================== */
+
+.memory-button {
+
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   FINAL LETTER
+========================================== */
+
+.letter-section {
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(
+                80,
+                35,
+                70,
+                0.5
+            ),
+            rgba(
+                5,
+                5,
+                15,
+                0.98
+            )
+        );
+}
+
+.letter {
+
+    max-width: 760px;
+
+    margin:
+        50px auto 0;
+
+    padding: 40px;
+
+    text-align: left;
+
+    line-height: 2;
+
+    border-radius: 20px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.06
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.12
+        );
+
+    backdrop-filter:
+        blur(10px);
+}
+
+.letter h2 {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+
+    font-size: 32px;
+}
+
+.letter p {
+
+    margin-bottom: 25px;
+}
+
+.letter-signature {
+
+    text-align: center;
+
+    font-size: 35px;
+
+    margin-top: 50px;
+}
+
+
+/* ==========================================
+   MUSIC CONTROLS
+========================================== */
+
+#musicControls {
+
+    position: fixed;
+
+    bottom: 20px;
+
+    right: 20px;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.55
+        );
+
+    backdrop-filter:
+        blur(10px);
+}
+
+#musicControls button {
+
+    padding:
+        8px 15px;
+
+    font-size: 13px;
+}
+
+#volume {
+
+    width: 90px;
+}
+
+
+/* ==========================================
+   RAIN
+========================================== */
+
+.rain-drop {
+
+    position: absolute;
+
+    top: -20px;
+
+    width: 1px;
+
+    height: 25px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.4
+        );
+
+    animation:
+        rainFall 1s
+        linear forwards;
+}
+
+@keyframes rainFall {
+
+    from {
+
+        transform:
+            translateY(0);
+    }
+
+    to {
+
+        transform:
+            translateY(110vh);
+    }
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .chapter {
+
+        padding:
+            90px 20px;
+    }
+
+    .intro-content h1 {
+
+        font-size: 55px;
+    }
+
+    .chapter-content h1 {
+
+        font-size: 42px;
+    }
+
+    .chapter-intro {
+
+        font-size: 16px;
+
+        margin-bottom: 35px;
+    }
+
+    .story-text p {
+
+        font-size: 16px;
+
+        line-height: 1.8;
+    }
+
+    .memory-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .memory-card {
+
+        padding: 25px;
+    }
+
+    .letter {
+
+        padding: 25px;
+
+        font-size: 16px;
+    }
+
+    .letter h2 {
+
+        font-size: 26px;
+    }
+
+    #musicControls {
+
+        bottom: 12px;
+
+        right: 12px;
+    }
+
+    #volume {
+
+        width: 70px;
+    }
+        #chapterProgress {
+
+        top: 12px;
+
+        padding:
+            7px 14px;
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+}
+/* ==========================================
+   CHAPTER PROGRESS INDICATOR
+========================================== */
+
+#chapterProgress {
+
+    position: fixed;
+
+    top: 22px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    padding: 9px 20px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.45
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.18
+        );
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    color: white;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    opacity: 0.8;
+}
+
+
+#currentChapter {
+
+    display: inline-block;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+/* ==========================================
+   PART 3 - MEMORY REVEAL EFFECT
+========================================== */
+
+.memory-hidden {
+    transform: translateY(-15px);
+}
+
+.memory-card.open .memory-hidden {
+    transform: translateY(0);
+}
+
+
+/* Memory button animation */
+
+.memory-button {
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.memory-button:hover {
+    transform: translateY(-3px);
+}
+
+.memory-button:active {
+    transform: scale(0.96);
+}
+
+
+/* Subtle glow when memory opens */
+
+.memory-card.open {
+    box-shadow:
+        0 20px 50px
+        rgba(255, 255, 255, 0.08);
+}
+/* ==========================================
+   INTERACTIVE TIMELINE
+========================================== */
+
+.timeline-dot {
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.timeline-dot:hover {
+    transform: scale(1.6);
+
+    box-shadow:
+        0 0 15px
+        rgba(255, 255, 255, 0.6);
+}
+
+.timeline-dot:active {
+    transform: scale(1.2);
+}
+/* ==========================================
+   STORY TIMELINE
+========================================== */
+
+#storyTimeline {
+
+    position: fixed;
+
+    left: 25px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index: 900;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 22px;
+}
+
+
+.timeline-line {
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.18
+        );
+
+    z-index: -1;
+}
+
+
+.timeline-dot {
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.35
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.timeline-dot:hover {
+
+    transform:
+        scale(1.6);
+
+    background: white;
+
+    box-shadow:
+        0 0 15px
+        rgba(
+            255,
+            255,
+            255,
+            0.7
+        );
+}
+
+
+.timeline-dot:active {
+
+    transform:
+        scale(1.2);
+}
+
+
+/* Hide timeline on small screens */
+
+@media (max-width: 700px) {
+
+    #storyTimeline {
+
+        display: none;
+
+    }
+
+}
+/* ==========================================
+   ACTIVE TIMELINE DOT
+========================================== */
+
+.timeline-dot.active {
+
+    transform: scale(1.5);
+
+    background: white;
+
+    box-shadow:
+        0 0 18px
+        rgba(
+            255,
+            255,
+            255,
+            0.8
+        );
+}
+/* ==========================================
+   PART 3 - TIMELINE POLISH
+========================================== */
+
+.timeline-dot {
+    position: relative;
+}
+
+.timeline-dot::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    transition:
+        transform 0.3s ease;
+}
+
+.timeline-dot:hover::after {
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+.timeline-dot:hover {
+    transform: scale(1.6);
+
+    box-shadow:
+        0 0 18px
+        rgba(
+            255,
+            255,
+            255,
+            0.7
+        );
+}
+/* ==========================================
+   PART 3 - CHAPTER ATMOSPHERES
+========================================== */
+
+#chapter1 {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(80, 100, 180, 0.12),
+            transparent 65%
+        );
+}
+
+#chapter2 {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(70, 130, 200, 0.12),
+            transparent 65%
+        );
+}
+
+#chapter3 {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(150, 100, 190, 0.12),
+            transparent 65%
+        );
+}
+
+#chapter4 {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(190, 100, 130, 0.12),
+            transparent 65%
+        );
+}
+
+#chapter5 {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(60, 120, 150, 0.12),
+            transparent 65%
+        );
+}
+
+#chapter6 {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(170, 120, 90, 0.12),
+            transparent 65%
+        );
+}
+
+#letterScreen {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(180, 100, 150, 0.14),
+            transparent 65%
+        );
+}
+/* ==========================================
+   PART 3 - CINEMATIC INTRO
+========================================== */
+
+#intro {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Soft glow behind the title */
+
+#intro::before {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            120,
+            140,
+            220,
+            0.08
+        );
+
+    filter: blur(80px);
+
+    pointer-events: none;
+}
+
+
+/* Keep the text above the glow */
+
+#intro .intro-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* Small opening text */
+
+#intro .intro-small {
+    opacity: 0;
+
+    animation:
+        introSmall 1s ease forwards;
+
+    animation-delay:
+        0.5s;
+}
+
+
+/* Main title */
+
+#intro h1 {
+    opacity: 0;
+
+    transform:
+        translateY(25px);
+
+    animation:
+        introTitle 1.2s ease forwards;
+
+    animation-delay:
+        0.9s;
+}
+
+
+/* Subtitle */
+
+#intro .intro-subtitle {
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    animation:
+        introSubtitle 1s ease forwards;
+
+    animation-delay:
+        1.5s;
+}
+
+
+/* Enter button */
+
+#intro #enterStory {
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    animation:
+        introButton 1s ease forwards;
+
+    animation-delay:
+        2.1s;
+}
+
+
+/* ==========================================
+   INTRO ANIMATIONS
+========================================== */
+
+@keyframes introSmall {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.7;
+    }
+
+}
+
+
+@keyframes introTitle {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+@keyframes introSubtitle {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 0.75;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+@keyframes introButton {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* Button glow */
+
+#intro #enterStory:hover {
+
+    box-shadow:
+        0 0 25px
+        rgba(
+            255,
+            255,
+            255,
+            0.15
+        );
+}
+/* ==========================================
+   PART 3 - SCROLL HINT
+========================================== */
+
+.scroll-hint {
+
+    position: absolute;
+
+    bottom: 35px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    opacity: 0;
+
+    animation:
+        scrollHintAppear 1s ease forwards;
+
+    animation-delay:
+        3s;
+}
+
+
+.scroll-arrow {
+
+    font-size: 22px;
+
+    animation:
+        scrollArrow 1.5s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   SCROLL HINT ANIMATION
+========================================== */
+
+@keyframes scrollHintAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0.55;
+    }
+
+}
+
+
+@keyframes scrollArrow {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(8px);
+    }
+
+}
+/* ==========================================
+   PART 3 - CHAPTER BUTTON POLISH
+========================================== */
+
+.next-chapter {
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Soft light sweep */
+
+.next-chapter::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(
+                255,
+                255,
+                255,
+                0.12
+            ),
+            transparent
+        );
+
+    transition:
+        left 0.6s ease;
+
+    pointer-events: none;
+}
+
+
+.next-chapter:hover::before {
+
+    left: 120%;
+}
+
+
+.next-chapter:hover {
+
+    transform:
+        translateY(-4px);
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.14
+        );
+
+    border-color:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(
+            0,
+            0,
+            0,
+            0.25
+        );
+}
+
+
+.next-chapter:active {
+
+    transform:
+        translateY(-1px)
+        scale(0.98);
+}
+/* ==========================================
+   PART 3 - FINAL LETTER
+========================================== */
+
+#letterScreen {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(
+                180,
+                100,
+                150,
+                0.12
+            ),
+            transparent 65%
+        );
+}
+
+
+/* Soft glow behind the letter */
+
+#letterScreen::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            200,
+            120,
+            160,
+            0.06
+        );
+
+    filter: blur(100px);
+
+    pointer-events: none;
+}
+
+
+/* Letter container */
+
+#finalLetter {
+
+    position: relative;
+
+    z-index: 3;
+
+    max-width: 800px;
+
+    padding:
+        55px 50px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.07
+        );
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.2
+        );
+
+    backdrop-filter:
+        blur(15px);
+
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 25px 80px
+        rgba(
+            0,
+            0,
+            0,
+            0.35
+        );
+
+    line-height: 2;
+
+    animation:
+        finalLetterAppear 1.5s ease;
+}
+
+
+/* Letter heading */
+
+#finalLetter h1 {
+
+    margin-bottom: 30px;
+
+    font-size:
+        clamp(
+            32px,
+            5vw,
+            55px
+        );
+}
+
+
+/* Letter paragraphs */
+
+#finalLetter p {
+
+    margin-bottom: 22px;
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    opacity: 0.9;
+}
+
+
+/* Final signature */
+
+#finalLetter .signature {
+
+    margin-top: 40px;
+
+    font-size: 20px;
+
+    font-style: italic;
+
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   FINAL LETTER ANIMATION
+========================================== */
+
+@keyframes finalLetterAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(0.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+/* ==========================================
+   SECRET SURPRISE
+========================================== */
+
+#secretButton {
+
+    position: fixed;
+
+    bottom: 18px;
+    right: 18px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    color:
+        rgba(255, 255, 255, 0.25);
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    z-index: 1000;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+#secretButton:hover {
+
+    opacity: 1;
+
+    transform:
+        scale(1.2);
+
+    color: white;
+}
+
+
+#secretMessage {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(0, 0, 0, 0.75);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+
+    z-index: 2000;
+}
+
+
+.secret-box {
+
+    max-width: 550px;
+
+    padding: 45px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0, 0, 0, 0.5);
+
+    animation:
+        secretAppear 0.7s ease;
+}
+
+
+.secret-box h2 {
+
+    margin-bottom: 20px;
+}
+
+
+.secret-box p {
+
+    line-height: 1.8;
+
+    opacity: 0.85;
+
+    margin-bottom: 15px;
+}
+
+
+#closeSecret {
+
+    margin-top: 15px;
+
+    padding: 10px 25px;
+
+    border-radius: 25px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.25);
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    cursor: pointer;
+}
+
+
+@keyframes secretAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.9)
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+    }
+
+}
